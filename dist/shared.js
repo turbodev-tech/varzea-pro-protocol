@@ -15,6 +15,11 @@ exports.peripheralSchema = zod_1.z.object({
     type: exports.peripheralTypeSchema,
     label: zod_1.z.string().optional(),
     firmwareVersion: zod_1.z.string().optional(),
+    /**
+     * The pitch this device belongs to. Absent means the sender does not know
+     * about pitches (3.2.0 peers); `null` means known but not assigned to one.
+     */
+    playingAreaId: zod_1.z.string().nullable().optional(),
 });
 /**
  * A camera's hardwareId is its MAC: 12 lowercase hex digits, no separators.

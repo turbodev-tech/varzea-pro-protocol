@@ -14,6 +14,11 @@ export const peripheralSchema = z.object({
   type: peripheralTypeSchema,
   label: z.string().optional(),
   firmwareVersion: z.string().optional(),
+  /**
+   * The pitch this device belongs to. Absent means the sender does not know
+   * about pitches (3.2.0 peers); `null` means known but not assigned to one.
+   */
+  playingAreaId: z.string().nullable().optional(),
 });
 export type Peripheral = z.infer<typeof peripheralSchema>;
 

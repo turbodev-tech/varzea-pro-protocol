@@ -74,6 +74,10 @@ export type DiscoveredCamera = z.infer<typeof discoveredCameraSchema>;
 
 /** Everything the API tells the hub about how to behave. Sent whole, never patched. */
 export const hubConfigSchema = z.object({
+  /**
+   * @deprecated the hub's only pitch when it has exactly one, else null; kept
+   * for 3.2.0 firmware. Pitches now live on each peripheral.
+   */
   playingAreaId: z.string().nullable(),
   heartbeatSeconds: z.number().int().positive(),
   /**

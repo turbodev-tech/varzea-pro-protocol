@@ -129,6 +129,27 @@ describe('api link match messages', () => {
     assert.equal(parsed.arenaName, '');
   });
 
+  it('a 3.2.0 config and schedule still parse', () => {
+    const config = hubConfigSchema.parse({ playingAreaId: 'area-1', heartbeatSeconds: 30, peripherals: [{ hardwareId: 'p1', type: 'PLACAR' }], cameras: [] });
+    assert.equal(config.peripherals[0].playingAreaId, undefined);
+    assert.equal(scheduledMatchSchema.parse(match).playingAreaId, undefined);
+  });
+
+  it('peripherals and matches carry a pitch', () => {
+    const config = hubConfigSchema.parse({
+      playingAreaId: null,
+      heartbeatSeconds: 30,
+      cameras: [],
+      peripherals: [
+        { hardwareId: 'p1', type: 'PLACAR', playingAreaId: 'area-1' },
+        { hardwareId: 'c1', type: 'CAMERA', playingAreaId: null },
+      ],
+    });
+    assert.equal(config.peripherals[0].playingAreaId, 'area-1');
+    assert.equal(config.peripherals[1].playingAreaId, null);
+    assert.equal(scheduledMatchSchema.parse({ ...match, playingAreaId: 'area-1' }).playingAreaId, 'area-1');
+  });
+
   it('no longer controls recording per camera', () => {
     assert.equal('api.recording.set' in apiLinkMessages, false);
   });

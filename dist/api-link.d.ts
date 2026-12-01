@@ -59,6 +59,7 @@ export declare const hubConfigSchema: z.ZodObject<{
         }>;
         label: z.ZodOptional<z.ZodString>;
         firmwareVersion: z.ZodOptional<z.ZodString>;
+        playingAreaId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     }, z.core.$strip>>;
     cameras: z.ZodArray<z.ZodObject<{
         hardwareId: z.ZodString;
@@ -83,6 +84,7 @@ export declare const apiLinkMessages: {
             }>;
             label: z.ZodOptional<z.ZodString>;
             firmwareVersion: z.ZodOptional<z.ZodString>;
+            playingAreaId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodObject<{
         serverTime: z.ZodString;
@@ -97,6 +99,7 @@ export declare const apiLinkMessages: {
                 }>;
                 label: z.ZodOptional<z.ZodString>;
                 firmwareVersion: z.ZodOptional<z.ZodString>;
+                playingAreaId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             }, z.core.$strip>>;
             cameras: z.ZodArray<z.ZodObject<{
                 hardwareId: z.ZodString;
@@ -131,6 +134,7 @@ export declare const apiLinkMessages: {
                 shortName: z.ZodString;
                 color: z.ZodString;
             }, z.core.$strip>;
+            playingAreaId: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
     }, z.core.$strip>>;
     /**
@@ -191,6 +195,7 @@ export declare const apiLinkMessages: {
             }>;
             label: z.ZodOptional<z.ZodString>;
             firmwareVersion: z.ZodOptional<z.ZodString>;
+            playingAreaId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         }, z.core.$strip>>;
     }, z.core.$strip>, z.ZodObject<{
         accepted: z.ZodArray<z.ZodObject<{
@@ -286,6 +291,7 @@ export declare const apiLinkMessages: {
             }>;
             label: z.ZodOptional<z.ZodString>;
             firmwareVersion: z.ZodOptional<z.ZodString>;
+            playingAreaId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         }, z.core.$strip>>;
         cameras: z.ZodArray<z.ZodObject<{
             hardwareId: z.ZodString;
@@ -325,6 +331,7 @@ export declare const apiLinkMessages: {
                 shortName: z.ZodString;
                 color: z.ZodString;
             }, z.core.$strip>;
+            playingAreaId: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>>;
     }, z.core.$strip>, null>;
     /** Asks the hub to re-send `hub.peripherals`. */

@@ -61,11 +61,13 @@ export declare const scheduledMatchSchema: z.ZodObject<{
         shortName: z.ZodString;
         color: z.ZodString;
     }, z.core.$strip>;
+    playingAreaId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type ScheduledMatch = z.infer<typeof scheduledMatchSchema>;
 /**
- * Every match on the hub's pitch ending in the next 24 hours, plus any live
- * one. Always a full replacement.
+ * Every match on the hub's pitches ending in the next 24 hours, plus any live
+ * one. Each match names its pitch; a peripheral shows the ones it belongs to.
+ * Always a full replacement.
  */
 export declare const matchScheduleSchema: z.ZodObject<{
     matches: z.ZodArray<z.ZodObject<{
@@ -92,6 +94,7 @@ export declare const matchScheduleSchema: z.ZodObject<{
             shortName: z.ZodString;
             color: z.ZodString;
         }, z.core.$strip>;
+        playingAreaId: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>>;
 }, z.core.$strip>;
 export type MatchSchedule = z.infer<typeof matchScheduleSchema>;

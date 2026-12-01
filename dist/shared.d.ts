@@ -18,6 +18,7 @@ export declare const peripheralSchema: z.ZodObject<{
     }>;
     label: z.ZodOptional<z.ZodString>;
     firmwareVersion: z.ZodOptional<z.ZodString>;
+    playingAreaId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 export type Peripheral = z.infer<typeof peripheralSchema>;
 /**

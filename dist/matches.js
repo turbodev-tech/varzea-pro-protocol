@@ -55,10 +55,13 @@ exports.scheduledMatchSchema = zod_1.z.object({
     endedAt: zod_1.z.string().optional(),
     home: exports.matchSideSchema,
     away: exports.matchSideSchema,
+    /** The pitch it is booked on. Absent from 3.2.0 hubs and APIs. */
+    playingAreaId: zod_1.z.string().min(1).optional(),
 });
 /**
- * Every match on the hub's pitch ending in the next 24 hours, plus any live
- * one. Always a full replacement.
+ * Every match on the hub's pitches ending in the next 24 hours, plus any live
+ * one. Each match names its pitch; a peripheral shows the ones it belongs to.
+ * Always a full replacement.
  */
 exports.matchScheduleSchema = zod_1.z.object({
     matches: zod_1.z.array(exports.scheduledMatchSchema),

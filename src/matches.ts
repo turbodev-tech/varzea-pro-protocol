@@ -59,12 +59,15 @@ export const scheduledMatchSchema = z.object({
   endedAt: z.string().optional(),
   home: matchSideSchema,
   away: matchSideSchema,
+  /** The pitch it is booked on. Absent from 3.2.0 hubs and APIs. */
+  playingAreaId: z.string().min(1).optional(),
 });
 export type ScheduledMatch = z.infer<typeof scheduledMatchSchema>;
 
 /**
- * Every match on the hub's pitch ending in the next 24 hours, plus any live
- * one. Always a full replacement.
+ * Every match on the hub's pitches ending in the next 24 hours, plus any live
+ * one. Each match names its pitch; a peripheral shows the ones it belongs to.
+ * Always a full replacement.
  */
 export const matchScheduleSchema = z.object({
   matches: z.array(scheduledMatchSchema),
